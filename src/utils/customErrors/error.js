@@ -7,14 +7,14 @@ class AppError extends Error {
     }
 }
 
-class ValidationError {
+class ValidationError extends Error {
     constructor (message ){
         super(message)
         this.name = 'ValidationError'
     }
 }
 
-class AuthonticationError {
+class AuthonticationError extends Error  {
     constructor (message){
         super(message)
         this.name = "AuthonticationError"

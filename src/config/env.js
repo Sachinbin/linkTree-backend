@@ -4,7 +4,8 @@ import logger from './logger.js'
 
 const envSchema = z.object({
     PORT:z.coerce.number(),
-    MONGO_URL:z.string()
+    MONGO_URL:z.string(),
+    JWT_SECRET:z.string()
 })
 
 const parsed = envSchema.safeParse(process.env)
