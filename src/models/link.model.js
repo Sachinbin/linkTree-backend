@@ -36,6 +36,7 @@ const linkSchema = new mongoose.Schema(
   }
 );
 
-export default mongoose.model("Link", linkSchema);
+const LinkModel = mongoose.model("Link", linkSchema);
+export default LinkModel;
 
 

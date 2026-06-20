@@ -1,3 +1,4 @@
+import logger from "../../config/logger.js";
 import BuildSuccessResponse from "../../utils/buildSuccessResponse.js";
 import AuthService from "./auth.service.js";
 
@@ -28,18 +29,22 @@ export default class AuthController {
 
     async LoginController(req, res) {
         try {
-            const {token,user} = await this.authService.LoginService(
-                req.body
+            const { token, user } =
+                await this.authService.LoginService(req.body);
+
+            res.cookie("token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production",
+                sameSite: "strict",
+                maxAge: 7 * 24 * 60 * 60 * 1000
+            });
+
+            return res.status(200).json(
+                new BuildSuccessResponse(
+                    "Login successful",
+                    user
+                )
             );
-
-            res.cookie("token",token)
-            return res.status(200).json(new BuildSuccessResponse(
-                {
-                    message: "Login successful",
-                    data: user,
-                }
-            ));
-
         } catch (error) {
             return res.status(401).json({
                 success: false,
