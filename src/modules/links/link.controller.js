@@ -20,4 +20,6 @@ export default class LinkController {
 
         return res.status(200).json(new BuildSuccessResponse('Link fetched successfuly',result))
     }
+
+    
 }

@@ -30,6 +30,10 @@ const linkSchema = new mongoose.Schema(
       trim: true,
       default: "",
     },
+    clicks: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,
